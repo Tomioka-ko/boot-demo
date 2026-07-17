@@ -1,0 +1,28 @@
+package com.ko.demo_springboot.contorller;
+
+import com.ko.demo_springboot.Response;
+import com.ko.demo_springboot.dto.StudentDTO;
+import com.ko.demo_springboot.service.StudentService;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.web.bind.annotation.*;
+
+@RestController
+public class StudentController {
+
+
+    @Autowired
+    private StudentService studentService;
+
+    @GetMapping("/student/{id}")
+    public Response<StudentDTO> getStudentById(@PathVariable long id) {
+        return Response.newSuccess(studentService.findStudentById(id));
+    }
+
+    @PostMapping("/student")
+    public Response<Long> addNewStudent(@RequestBody StudentDTO studentDTO) {
+        // todo para check
+        return Response.newSuccess(studentService.addNewStudent(studentDTO));
+
+
+    }
+}
