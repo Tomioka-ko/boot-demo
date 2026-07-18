@@ -19,7 +19,7 @@ public class StudentServiceImpl implements StudentService {
     private StudentRepository studentRepository;
 
     @Override
-    public StudentDTO findStudentById(long id) {
+    public StudentDTO getStudentById(long id) {
 
         Student student = studentRepository.findById(id).orElseThrow(RuntimeException::new);
 
@@ -38,4 +38,12 @@ public class StudentServiceImpl implements StudentService {
         Student student = studentRepository.save(StudentConverter.convertStudentDTOtoStudent(studentDTO));
         return student.getId();
     }
+
+    @Override
+    public void deleteStudentById(long id) {
+        studentRepository.findById(id)
+                .orElseThrow(() -> new IllegalArgumentException("id: " + id + " doesn't exist!"));
+        studentRepository.deleteById(id);
+    }
+
 }

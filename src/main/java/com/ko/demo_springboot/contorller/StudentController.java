@@ -15,7 +15,7 @@ public class StudentController {
 
     @GetMapping("/student/{id}")
     public Response<StudentDTO> getStudentById(@PathVariable long id) {
-        return Response.newSuccess(studentService.findStudentById(id));
+        return Response.newSuccess(studentService.getStudentById(id));
     }
 
     @PostMapping("/student")
@@ -23,6 +23,11 @@ public class StudentController {
         // todo para check
         return Response.newSuccess(studentService.addNewStudent(studentDTO));
 
+    }
+
+    @DeleteMapping("/student/{id}")
+    public void deleteStudentById(@PathVariable long id){
+         studentService.deleteStudentById(id);
 
     }
 }
