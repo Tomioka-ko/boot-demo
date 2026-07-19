@@ -6,6 +6,8 @@ import com.ko.demo_springboot.service.StudentService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
 
+import java.util.List;
+
 @RestController
 public class StudentController {
 
@@ -35,4 +37,10 @@ public class StudentController {
                                                   @RequestParam(required = false) String email){
         return Response.newSuccess(studentService.updateStudentById(id,name,email));
     }
+
+    @GetMapping("/student")
+    public Response<List<StudentDTO>> getStudentByAge(@RequestParam int maxAge, @RequestParam int minAge) {
+        return Response.newSuccess(studentService.getStudentsByAges(maxAge, minAge));
+    }
+
 }

@@ -10,4 +10,5 @@ public interface StudentRepository extends JpaRepository<Student,Long> {
     List<Student> findByEmail(String email);// no need sql
 
 
+    List<Student> findByAgeBetween(int minAge, int maxAge);
 }

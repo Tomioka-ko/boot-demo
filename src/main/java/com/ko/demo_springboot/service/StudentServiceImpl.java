@@ -7,10 +7,12 @@ import com.ko.demo_springboot.dao.StudentRepository;
 import com.ko.demo_springboot.dto.StudentDTO;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 import org.springframework.util.CollectionUtils;
 import org.springframework.util.StringUtils;
 
 import java.util.List;
+import java.util.stream.Collectors;
 
 @Service
 public class StudentServiceImpl implements StudentService {
@@ -48,6 +50,7 @@ public class StudentServiceImpl implements StudentService {
     }
 
     @Override
+    @Transactional
     public StudentDTO updateStudentById(long id, String name, String email) {
         Student studentInDB = studentRepository.findById(id).orElseThrow(() -> new IllegalArgumentException("id:" + id + "doesn't exist!"));
 
@@ -59,6 +62,16 @@ public class StudentServiceImpl implements StudentService {
         }
         Student student = studentRepository.save(studentInDB);
         return StudentConverter.convertStudentToDto(student);
+    }
+
+    @Override
+    public List<StudentDTO> getStudentsByAges(int maxAge, int minAge) {
+        List<Student> studentList = studentRepository.findByAgeBetween(minAge, maxAge);
+        if (CollectionUtils.isEmpty(studentList)) {
+            return List.of();
+        }
+
+        return studentList.stream().map(StudentConverter::convertStudentToDto).collect(Collectors.toList());
     }
 
 }
