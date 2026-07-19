@@ -8,6 +8,7 @@ import com.ko.demo_springboot.dto.StudentDTO;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import org.springframework.util.CollectionUtils;
+import org.springframework.util.StringUtils;
 
 import java.util.List;
 
@@ -44,6 +45,20 @@ public class StudentServiceImpl implements StudentService {
         studentRepository.findById(id)
                 .orElseThrow(() -> new IllegalArgumentException("id: " + id + " doesn't exist!"));
         studentRepository.deleteById(id);
+    }
+
+    @Override
+    public StudentDTO updateStudentById(long id, String name, String email) {
+        Student studentInDB = studentRepository.findById(id).orElseThrow(() -> new IllegalArgumentException("id:" + id + "doesn't exist!"));
+
+        if (StringUtils.hasLength(name) && !studentInDB.getName().equals(name)) {
+            studentInDB.setName(name);
+        }
+        if (StringUtils.hasLength(email) && !studentInDB.getEmail().equals(email)) {
+            studentInDB.setEmail(email);
+        }
+        Student student = studentRepository.save(studentInDB);
+        return StudentConverter.convertStudentToDto(student);
     }
 
 }

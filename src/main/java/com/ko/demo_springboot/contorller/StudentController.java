@@ -30,4 +30,9 @@ public class StudentController {
          studentService.deleteStudentById(id);
 
     }
+    @PutMapping("/student/{id}")
+    public Response<StudentDTO> updateStudentById(@PathVariable long id, @RequestParam(required = false) String name,
+                                                  @RequestParam(required = false) String email){
+        return Response.newSuccess(studentService.updateStudentById(id,name,email));
+    }
 }

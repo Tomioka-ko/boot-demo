@@ -4,9 +4,11 @@ public class StudentDTO {
 
     private long id;
 
+    private String name;
+
     private String email;
 
-    private String name;
+
 
 
     public long getId() {
